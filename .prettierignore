@@ -1,6 +1,11 @@
-**/node_modules/**/*
+/node_modules
 package.json
 package-lock.json
 .editorconfig
 .gitignore
-##README.md
+.prettierignore
+.prettierrc
+.eslintrc
+eslint.config.js
+bs-config.js
+css-order.md
