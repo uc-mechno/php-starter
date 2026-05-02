@@ -1,0 +1,28 @@
+{
+  "name": "php-starter",
+  "version": "1.0.0",
+  "description": "簡易的なPHP Webサイト開発用のスターターテンプレートです。   BrowserSyncによるライブリロードに対応。",
+  "main": "bs-config.js",
+  "scripts": {
+    "php": "php -S localhost:3000 -t .",
+    "bs": "browser-sync start --proxy 'localhost:3000' --files '**/*.php, **/*.scss, **/*.js' --port 4000 --no-ui --no-cache",
+    "dev": "php -S localhost:3000 -t . & browser-sync start --proxy 'localhost:3000' --files '**/*.php, **/*.scss, **/*.js' --port 4000 --no-ui --no-cache",
+    "export": "wget --mirror --convert-links --adjust-extension --page-requisites --no-parent http://localhost:3000/",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/uc-mechno/php-starter.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/uc-mechno/php-starter/issues"
+  },
+  "homepage": "https://github.com/uc-mechno/php-starter#readme",
+  "devDependencies": {
+    "browser-sync": "^3.0.4"
+  }
+}

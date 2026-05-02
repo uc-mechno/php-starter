@@ -48,9 +48,9 @@ BrowserSyncによるライブリロードに対応。
 - Node.js 18以上
 
 ### 1. 必要なパッケージ
-browser-syncのインストール（グローバル）
+依存パッケージのインストール
 ```
-% npm install -g browser-sync
+% npm install
 ```
 
 ### 2. 開発環境の起動
@@ -61,6 +61,16 @@ browser-syncのインストール（グローバル）
 code .
 
 # Ctrl+Shift+P → "タスク：タスクの実行（Tasks: Run Task"） → "Start PHP + BrowserSync"を選択
+```
+
+#### npmスクリプト使用
+```bash
+# PHPサーバー + BrowserSync を同時起動（推奨）
+npm run dev
+
+# 個別に起動する場合
+npm run php   # PHPサーバーのみ（ターミナル1）
+npm run bs    # BrowserSyncのみ（ターミナル2）
 ```
 
 #### 手動起動
@@ -141,8 +151,17 @@ require_once('config/functions.php');
 
 ## 📦 静的サイト生成
 
-開発完了後、静的サイトとして書き出すことができます：
+開発完了後、静的HTMLとして書き出すことができます。
 
+> **前提**: `npm run php` または `npm run dev` でPHPサーバーを起動しておく
+
+#### npmスクリプト使用（推奨）
+```bash
+npm run export
+```
+`localhost:3000/` ディレクトリに書き出されます。
+
+#### 手動実行
 ```bash
 wget --mirror --convert-links --adjust-extension --page-requisites --no-parent http://localhost:3000/
 ```
@@ -153,7 +172,7 @@ wget --mirror --convert-links --adjust-extension --page-requisites --no-parent h
 - `--adjust-extension`: 拡張子を .html に自動変更
 - `--page-requisites`: CSS/JS/画像も保存
 
-生成されたファイルを `dist/` ディレクトリに移動すれば、静的ホスティングサービスで公開できます。
+生成されたファイルは `dist/` に出力されます。静的ホスティングサービスでそのまま公開できます。
 
 ## ⚙️ VSCode拡張機能
 
